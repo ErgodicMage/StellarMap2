@@ -3,14 +3,8 @@ using System.Text.Json.Serialization;
 
 namespace StellarMap.Core;
 
-public class PhysicalStellarMap : IPhysicalStellarMap
+public class PhysicalStellarMap : StellarMap, IPhysicalStellarMap
 {
-    [JsonPropertyOrder(1)]
-    public string Name { get; init; }
-
-    [JsonPropertyOrder(2)]
-    public Dictionary<string, string> MetaData { get; init; }
-
     [JsonPropertyOrder(3)]
     public Dictionary<string, StarSystem>? StarSystems { get; set; }
 
@@ -37,20 +31,18 @@ public class PhysicalStellarMap : IPhysicalStellarMap
     public PhysicalStellarMap() { }
 #pragma warning restore CS8618
 
-    public PhysicalStellarMap(string name)
+    public PhysicalStellarMap(string name) : base(name)
     {
-        Name = name;
-        MetaData = new();
     }
     #endregion
 
     public virtual void DefaultMetaData()
     {
-        MetaData.Add("Map", "StandardStellarMap");
-        MetaData.Add("Version", "0.1");
+        MetaData.Add("Map", "PhysicalStellarMap");
+        MetaData.Add("Version", "0.2");
         MetaData.Add("Author", "ErogicMage");
         MetaData.Add("Email", "ErgodicMage@gmail.com");
-        MetaData.Add("License", "MIT License, 2024");
+        MetaData.Add("License", "MIT License, 2027");
         MetaData.Add("Github", "https://github.com/ErgodicMage/StellarMap2");
         MetaData.Add("Date", DateOnly.FromDateTime(DateTime.Now).ToString());
     }
@@ -82,7 +74,7 @@ public class PhysicalStellarMap : IPhysicalStellarMap
     }
 
     #region Dictionary
-    protected virtual void CreateDictionary<T>() where T : IStellarObject
+    protected override void CreateDictionary<T>()
     {
         var foundObjectType = StellarObjectType.FromName(typeof(T).Name);
         if (!foundObjectType.Success) return;
@@ -101,7 +93,7 @@ public class PhysicalStellarMap : IPhysicalStellarMap
         }
     }
 
-    protected virtual Result<Dictionary<string, T>> GetDictionary<T>() where T : IStellarObject
+    protected override Result<Dictionary<string, T>> GetDictionary<T>()
     {
         var foundObjectType = StellarObjectType.FromName(typeof(T).Name);
         if (!foundObjectType.Success)
@@ -122,7 +114,7 @@ public class PhysicalStellarMap : IPhysicalStellarMap
     #endregion
 
     #region GenObjectCount
-    public virtual Result<int> GetObjectCount(StellarObjectType type)
+    public override Result<int> GetObjectCount(StellarObjectType type)
     {
         return type.Name switch
         {

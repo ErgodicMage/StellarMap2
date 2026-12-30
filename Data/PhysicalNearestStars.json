@@ -1,11 +1,11 @@
 {
   "Name": "Nearest Stars",
   "MetaData": {
-    "Map": "StandardStellarMap",
-    "Version": "0.1",
+    "Map": "PhysicalStellarMap",
+    "Version": "0.2",
     "Author": "ErogicMage",
     "Email": "ErgodicMage@gmail.com",
-    "License": "MIT License, 2024",
+    "License": "MIT License, 2027",
     "Github": "https://github.com/ErgodicMage/StellarMap2",
     "Date": "12/30/2026"
   },

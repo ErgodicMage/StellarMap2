@@ -2,10 +2,32 @@
 
 namespace StellarMap.Progression;
 
-public class ProgressionMap : PhysicalStellarMap, IProgressionMap
+public class ProgressionMap : IProgressionMap
 {
-    [JsonPropertyOrder(11)]
+    [JsonPropertyOrder(1)]
+    public string Name { get; init; }
+
+    [JsonPropertyOrder(2)]
+    public Dictionary<string, string> MetaData { get; init; }
+
+    [JsonPropertyOrder(3)]
+    public Dictionary<string, ProgressionStarSystem>? StarSystems { get; set; }
+
+    [JsonPropertyOrder(4)]
+    public Dictionary<string, ProgressionStar>? Stars { get; set; }
+
+    [JsonPropertyOrder(5)]
+    public Dictionary<string, ProgressionPlanet>? Planets { get; set; }
+
+    [JsonPropertyOrder(6)]
+    public Dictionary<string, ProgressionSatelite>? Satelites { get; set; }
+
+    [JsonPropertyOrder(7)]
+    public Dictionary<string, ProgressionAsteroid>? Asteroids { get; set; }
+
+    [JsonPropertyOrder(8)]
     public Dictionary<string, Habitat>? Habitats { get; set; }
+
 
     #region Constructors
     public ProgressionMap() { }
