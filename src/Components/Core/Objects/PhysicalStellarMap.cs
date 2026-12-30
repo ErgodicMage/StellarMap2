@@ -3,7 +3,7 @@ using System.Text.Json.Serialization;
 
 namespace StellarMap.Core;
 
-public class StandardStellarMap : IStellarMap
+public class PhysicalStellarMap : IPhysicalStellarMap
 {
     [JsonPropertyOrder(1)]
     public string Name { get; init; }
@@ -34,10 +34,10 @@ public class StandardStellarMap : IStellarMap
 
     #region Constructors
 #pragma warning disable CS8618
-    public StandardStellarMap() { }
+    public PhysicalStellarMap() { }
 #pragma warning restore CS8618
 
-    public StandardStellarMap(string name)
+    public PhysicalStellarMap(string name)
     {
         Name = name;
         MetaData = new();

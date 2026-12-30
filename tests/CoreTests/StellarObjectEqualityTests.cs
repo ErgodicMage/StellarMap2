@@ -47,7 +47,7 @@ public class StellarObjectEqualityTests
     [Fact]
     public void AsteroidReferenceEqual()
     {
-        IStellarMap map = new StandardStellarMap();
+        IStellarMap map = new PhysicalStellarMap();
 
         var result = StellarObjectBuilder.CreateAsteroid("Vesta", MapIdentifierGenerator.Instance, map).Build();
         Assert.True(result.Success);
@@ -60,7 +60,7 @@ public class StellarObjectEqualityTests
     [Fact]
     public void AsteroidEqual()
     {
-        IStellarMap map = new StandardStellarMap();
+        IStellarMap map = new PhysicalStellarMap();
 
         var result = StellarObjectBuilder.CreateAsteroid("Vesta", MapIdentifierGenerator.Instance, map).Build();
         Assert.True(result.Success);
@@ -78,7 +78,7 @@ public class StellarObjectEqualityTests
     [Fact]
     public void AsteroidNotEqual()
     {
-        IStellarMap map = new StandardStellarMap();
+        IStellarMap map = new PhysicalStellarMap();
 
         var result = StellarObjectBuilder.CreateAsteroid("Vesta", MapIdentifierGenerator.Instance, map).Build();
         Assert.True(result.Success);
@@ -104,11 +104,11 @@ public class StellarObjectEqualityTests
     [Fact]
     public void PlanetEarthEqual()
     {
-        IStellarMap map1 = new StandardStellarMap();
+        IStellarMap map1 = new PhysicalStellarMap();
         var planetEarth1 = Builders.BuildEarth(map1);
         Assert.NotNull(planetEarth1);
 
-        IStellarMap map2 = new StandardStellarMap();
+        IStellarMap map2 = new PhysicalStellarMap();
         var planetEarth2 = Builders.BuildEarth(map2);
         Assert.NotNull(planetEarth2);
 
@@ -118,18 +118,18 @@ public class StellarObjectEqualityTests
     [Fact]
     public void PlanetEarthNotEqual()
     {
-        IStellarMap map1 = new StandardStellarMap();
+        IStellarMap map1 = new PhysicalStellarMap();
         var planetEarth1 = Builders.BuildEarth(map1);
         Assert.NotNull(planetEarth1);
 
-        IStellarMap map2 = new StandardStellarMap();
+        IStellarMap map2 = new PhysicalStellarMap();
         var planetEarth2 = Builders.BuildEarth(map2);
         Assert.NotNull(planetEarth2);
         planetEarth2.Properties[PropertiesConstant.DESCRIPTION] = "Earth of course";
 
         Assert.NotEqual(planetEarth1, planetEarth2);
 
-        IStellarMap map3 = new StandardStellarMap();
+        IStellarMap map3 = new PhysicalStellarMap();
         var planetEarth3 = Builders.BuildEarth(map3);
         Assert.NotNull(planetEarth3);
         var newSatelite = StellarObjectBuilder.CreateSatelite("Not Moon", MapIdentifierGenerator.Instance, map3).Build();
@@ -137,7 +137,7 @@ public class StellarObjectEqualityTests
 
         Assert.NotEqual(planetEarth1, planetEarth3);
 
-        IStellarMap map4 = new StandardStellarMap();
+        IStellarMap map4 = new PhysicalStellarMap();
         var planetEarth4 = Builders.BuildEarth(map4);
         Assert.NotNull(planetEarth4);
         planetEarth4.PhysicalProperties = planetEarth4.PhysicalProperties! with { Dimensions = "These dimensions" };
@@ -148,11 +148,11 @@ public class StellarObjectEqualityTests
     [Fact]
     public void SolEqual()
     {
-        IStellarMap map1 = new StandardStellarMap();
+        IStellarMap map1 = new PhysicalStellarMap();
         var sol1 = Builders.BuildSol(map1);
         Assert.NotNull(sol1);
 
-        IStellarMap map2 = new StandardStellarMap();
+        IStellarMap map2 = new PhysicalStellarMap();
         var sol2 = Builders.BuildSol(map2);
         Assert.NotNull(sol2);
 
@@ -162,11 +162,11 @@ public class StellarObjectEqualityTests
     [Fact]
     public void SolNotEqual()
     {
-        IStellarMap map1 = new StandardStellarMap();
+        IStellarMap map1 = new PhysicalStellarMap();
         var sol1 = Builders.BuildSol(map1);
         Assert.NotNull(sol1);
 
-        IStellarMap map2 = new StandardStellarMap();
+        IStellarMap map2 = new PhysicalStellarMap();
         var sol2 = Builders.BuildSol(map2);
         Assert.NotNull(sol2);
         var planetBob = DwarfPlanetBuilder.Create("Bob", MapIdentifierGenerator.Instance, map2).Build();
@@ -174,7 +174,7 @@ public class StellarObjectEqualityTests
 
         Assert.NotEqual(sol1, sol2);
 
-        IStellarMap map3 = new StandardStellarMap();
+        IStellarMap map3 = new PhysicalStellarMap();
         var sol3 = Builders.BuildSol(map3);
         Assert.NotNull(sol3);
         // Add another asteroid
@@ -183,7 +183,7 @@ public class StellarObjectEqualityTests
 
         Assert.NotEqual(sol1, sol3);
 
-        IStellarMap map4 = new StandardStellarMap();
+        IStellarMap map4 = new PhysicalStellarMap();
         var sol4 = Builders.BuildSol(map4);
         Assert.NotNull(sol4);
         sol4.StellarClass = "Yellow";
@@ -194,7 +194,7 @@ public class StellarObjectEqualityTests
     [Fact]
     public void MapReferenceEqual()
     {
-        IStellarMap map = new StandardStellarMap();
+        IStellarMap map = new PhysicalStellarMap();
         var earth = Builders.BuildEarth(map);
         Assert.NotNull(earth);
 
@@ -204,11 +204,11 @@ public class StellarObjectEqualityTests
     [Fact]
     public void MapNotEqual()
     {
-        IStellarMap map1 = new StandardStellarMap();
+        IStellarMap map1 = new PhysicalStellarMap();
         var earth1 = Builders.BuildEarth(map1);
         Assert.NotNull(earth1);
 
-        IStellarMap map2 = new StandardStellarMap();
+        IStellarMap map2 = new PhysicalStellarMap();
         var earth2 = Builders.BuildEarth(map2);
         Assert.NotNull(earth2);
 

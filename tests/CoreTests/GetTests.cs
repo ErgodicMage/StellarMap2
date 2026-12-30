@@ -5,7 +5,7 @@ public class GetTests
     [Fact]
     public void GetEarth()
     {
-        IStellarMap map = new StandardStellarMap();
+        IStellarMap map = new PhysicalStellarMap();
         var sol = Builders.BuildSol(map);
         Assert.NotNull(sol);
 
@@ -26,7 +26,7 @@ public class GetTests
     [Fact]
     public void GetPluto()
     {
-        IStellarMap map = new StandardStellarMap();
+        IStellarMap map = new PhysicalStellarMap();
         var sol = Builders.BuildSol(map);
 
         var plutoError = sol.GetPlanet("Pluto");

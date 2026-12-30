@@ -2,7 +2,7 @@
 
 namespace StellarMap.Progression;
 
-public class ProgressionMap : StandardStellarMap, IProgressionMap
+public class ProgressionMap : PhysicalStellarMap, IProgressionMap
 {
     [JsonPropertyOrder(11)]
     public Dictionary<string, Habitat>? Habitats { get; set; }

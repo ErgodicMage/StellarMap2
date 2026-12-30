@@ -7,7 +7,7 @@
     "Email": "ErgodicMage@gmail.com",
     "License": "MIT License, 2024",
     "Github": "https://github.com/ErgodicMage/StellarMap2",
-    "Date": "11/1/2026"
+    "Date": "12/30/2026"
   },
   "StarSystems": {
     "StarSystem-00001": {
@@ -52,7 +52,14 @@
         "Sinbad": "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=WISE\u002BJ104915.57-531906.1"
       },
       "PhysicalProperties": null,
-      "Stars": null
+      "Stars": {
+        "Luhman 16A": {
+          "Id": "Star-00006"
+        },
+        "Luhman 16B": {
+          "Id": "Star-00007"
+        }
+      }
     }
   },
   "Stars": {
@@ -312,7 +319,7 @@
         "Id": "Star-00006"
       },
       "ParentIdentifier": {
-        "Id": ""
+        "Id": "StarSystem-00002"
       },
       "ObjectType": {
         "Name": "Star"
@@ -331,7 +338,7 @@
         "Id": "Star-00007"
       },
       "ParentIdentifier": {
-        "Id": ""
+        "Id": "StarSystem-00002"
       },
       "ObjectType": {
         "Name": "Star"
@@ -895,8 +902,8 @@
       },
       "PhysicalProperties": {
         "Position": "(0,0,0)",
-        "Mass": 5.97237E+24,
-        "Radius": 7.342E+22,
+        "Mass": 7.342E+22,
+        "Radius": 1738.1,
         "Dimensions": "",
         "Area": 37930000,
         "Volume": 21958000000,

@@ -8,7 +8,7 @@ public class ObjectSerializationTests
     [Fact]
     public void EarthJsonSerialization()
     {
-        StandardStellarMap map = new()
+        PhysicalStellarMap map = new()
         {
             Name = "Earth",
         };
@@ -28,7 +28,7 @@ public class ObjectSerializationTests
     [Fact]
     public void EarthJsonSerializationDeserialization()
     {
-        StandardStellarMap map = new()
+        PhysicalStellarMap map = new()
         {
             Name = "Earth",
         };
@@ -52,7 +52,7 @@ public class ObjectSerializationTests
     [Fact]
     public void MapSerialization()
     {
-        StandardStellarMap map = new("Solar System");
+        PhysicalStellarMap map = new("Solar System");
         map.DefaultMetaData();
 
         var sol = Builders.BuildSol(map);
@@ -65,7 +65,7 @@ public class ObjectSerializationTests
         var json = JsonSerializer.Serialize<IStellarMap>(map, jsonOptions);
         Assert.False(string.IsNullOrEmpty(json));
 
-        var newMap = JsonSerializer.Deserialize<StandardStellarMap>(json, jsonOptions);
+        var newMap = JsonSerializer.Deserialize<PhysicalStellarMap>(json, jsonOptions);
         Assert.NotNull(newMap);
     }
 }

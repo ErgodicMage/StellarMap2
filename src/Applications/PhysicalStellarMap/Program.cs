@@ -14,7 +14,7 @@ void BuildEarthMap(string folder)
 {
     Console.WriteLine("Creating Earth");
 
-    StandardStellarMap map = new("Earth");
+    PhysicalStellarMap map = new("Earth");
     map.DefaultMetaData();
 
     var result = BuildPlanets.Earth(map);
@@ -31,7 +31,7 @@ void BuildSolMap(string folder)
 {
     Console.WriteLine("Creating Sol");
 
-    StandardStellarMap map = new("Sol");
+    PhysicalStellarMap map = new("Sol");
     map.DefaultMetaData();
 
     var result = BuildStars.Sol(map);
@@ -48,7 +48,7 @@ void BuildNearestStarsMap(string folder)
 {
     Console.WriteLine("Creating nearest stars");
 
-    StandardStellarMap map = new("Nearest Stars");
+    PhysicalStellarMap map = new("Nearest Stars");
     map.DefaultMetaData();
 
     var result = BuildNearestStars.NearestStars(map);
@@ -62,14 +62,14 @@ void BuildNearestStarsMap(string folder)
 }
 
 
-void SaveMap(string folder, string jsonFileName, IStellarMap map)
+void SaveMap(string folder, string jsonFileName, PhysicalStellarMap map)
 {
     var jsonOptions = new JsonSerializerOptions()
     {
         WriteIndented = true
     };
 
-    var json = JsonSerializer.Serialize<IStellarMap>(map, jsonOptions);
+    var json = JsonSerializer.Serialize<PhysicalStellarMap>(map, jsonOptions);
 
     var fileName = Path.Combine(folder, jsonFileName);
     File.WriteAllText(fileName, json);

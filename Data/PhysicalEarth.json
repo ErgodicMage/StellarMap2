@@ -7,7 +7,7 @@
     "Email": "ErgodicMage@gmail.com",
     "License": "MIT License, 2024",
     "Github": "https://github.com/ErgodicMage/StellarMap2",
-    "Date": "11/1/2026"
+    "Date": "12/30/2026"
   },
   "StarSystems": null,
   "Stars": null,
@@ -66,8 +66,8 @@
       },
       "PhysicalProperties": {
         "Position": "(0,0,0)",
-        "Mass": 5.97237E+24,
-        "Radius": 7.342E+22,
+        "Mass": 7.342E+22,
+        "Radius": 1738.1,
         "Dimensions": "",
         "Area": 37930000,
         "Volume": 21958000000,
