@@ -3,8 +3,6 @@ using System.IO;
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
 
-using StellarMap.Core;
-using StellarMap.PhysicalStellarBuilder;
 using StellarMap.Progression;
 using StellarMap.ProgressionStellarBuilder;
 
@@ -15,6 +13,7 @@ IConfiguration config = new ConfigurationBuilder()
 var dataDir = config["DataPath"];
 
 BuildEarthMap(dataDir!);
+BuildSolMap(dataDir!);
 
 static void BuildEarthMap(string folder)
 {
@@ -33,14 +32,31 @@ static void BuildEarthMap(string folder)
     SaveMap(folder, "ProgressionEarth.json", map);
 }
 
-static void SaveMap(string folder, string jsonFileName, IProgressionMap map)
+void BuildSolMap(string folder)
+{
+    Console.WriteLine("Creating Sol");
+
+    ProgressionMap map = new("Sol");
+    map.DefaultMetaData();
+
+    var result = BuildSolarSystem.Sol(map);
+    if (!result.Success)
+    {
+        Console.WriteLine($"Could not Build Earth {result.ErrorMessage}");
+        return;
+    }
+
+    SaveMap(folder, "ProgressionSol.json", map);
+}
+
+static void SaveMap(string folder, string jsonFileName, ProgressionMap map)
 {
     var jsonOptions = new JsonSerializerOptions()
     {
         WriteIndented = true
     };
 
-    var json = JsonSerializer.Serialize<IStellarMap>(map, jsonOptions);
+    var json = JsonSerializer.Serialize<ProgressionMap>(map, jsonOptions);
 
     var fileName = Path.Combine(folder, jsonFileName);
     File.WriteAllText(fileName, json);

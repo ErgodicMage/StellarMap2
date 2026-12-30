@@ -26,6 +26,9 @@ public class ProgressionMap : StellarMap.Core.StellarMap, IProgressionMap
     public Dictionary<string, ProgressionAsteroid>? Asteroids { get; set; }
 
     [JsonPropertyOrder(8)]
+    public Dictionary<string, Comet>? Comets { get; set; }
+
+    [JsonPropertyOrder(9)]
     public Dictionary<string, Habitat>? Habitats { get; set; }
 
 
@@ -38,6 +41,17 @@ public class ProgressionMap : StellarMap.Core.StellarMap, IProgressionMap
         MetaData = new();
     }
     #endregion
+
+    public virtual void DefaultMetaData()
+    {
+        MetaData.Add("Map", "ProgressionMap");
+        MetaData.Add("Version", "0.2");
+        MetaData.Add("Author", "ErogicMage");
+        MetaData.Add("Email", "ErgodicMage@gmail.com");
+        MetaData.Add("License", "MIT License, 2027");
+        MetaData.Add("Github", "https://github.com/ErgodicMage/StellarMap2");
+        MetaData.Add("Date", DateOnly.FromDateTime(DateTime.Now).ToString());
+    }
 
     #region Get
     public Result<ProgressionStarSystem> GetProgressionStarSystem(Identifier identifier)
@@ -86,34 +100,30 @@ public class ProgressionMap : StellarMap.Core.StellarMap, IProgressionMap
             case ProgressionObjectType.PROGRESSIONPLANET: Planets ??= new(); break;
             case ProgressionObjectType.PROGRESSIONSATELITE: Satelites ??= new(); break;
             case ProgressionObjectType.PROGRESSIONASTEROID: Asteroids ??= new(); break;
-
+            case ProgressionObjectType.COMET: Comets ??= new(); break;
             case ProgressionObjectType.HABITAT: Habitats ??= new(); break;
-
-            default: base.CreateDictionary<T>(); break;
-        };
+        }
     }
 
     protected override Result<Dictionary<string, T>> GetDictionary<T>()
     {
         var foundObjectType = ProgressionObjectType.FromName(typeof(T).Name);
         if (!foundObjectType.Success)
-            return Result.Error($"Can not find ProgressionObjectType for {nameof(T)}");
+            return Result.Error(foundObjectType.ErrorMessage);
 
-#pragma warning disable CS0458
         return foundObjectType.Value.Name switch
         {
-            ProgressionObjectType.PROGRESSIONSTARSYSTEM => (base.GetDictionary<StarSystem>().Value as Dictionary<string, T>)!,
-            ProgressionObjectType.PROGRESSIONSTAR => (base.GetDictionary<Star>().Value as Dictionary<string, T>)!,
-            ProgressionObjectType.PROGRESSIONPLANET => (base.GetDictionary<Planet>().Value as Dictionary<string, T>)!,
-            ProgressionObjectType.PROGRESSIONSATELITE => (base.GetDictionary<Satelite>().Value as Dictionary<string, T>)!,
-            ProgressionObjectType.PROGRESSIONASTEROID => (base.GetDictionary<Asteroid>().Value as Dictionary<string, T>)!,
-
+            ProgressionObjectType.PROGRESSIONSTARSYSTEM => (StarSystems as Dictionary<string, T>)!,
+            ProgressionObjectType.PROGRESSIONSTAR => (Stars as Dictionary<string, T>)!,
+            ProgressionObjectType.PROGRESSIONPLANET => (Planets as Dictionary<string, T>)!,
+            ProgressionObjectType.PROGRESSIONSATELITE => (Satelites as Dictionary<string, T>)!,
+            ProgressionObjectType.PROGRESSIONASTEROID => (Asteroids as Dictionary<string, T>)!,
+            ProgressionObjectType.COMET => (Comets as Dictionary<string, T>)!,
             ProgressionObjectType.HABITAT => (Habitats as Dictionary<string, T>)!,
-
-            _ => base.GetDictionary<T>()
+            _ => Result.Error($"{foundObjectType.Value.Name} is not in a StallarMap")
         };
-#pragma warning restore CS0458
     }
+
     #endregion
 
     #region GenObjectCount
@@ -121,13 +131,14 @@ public class ProgressionMap : StellarMap.Core.StellarMap, IProgressionMap
     {
         return type.Name switch
         {
-            ProgressionObjectType.PROGRESSIONSTARSYSTEM => base.GetObjectCount(StellarObjectType.StarSystem),
-            ProgressionObjectType.PROGRESSIONSTAR => base.GetObjectCount(StellarObjectType.Star),
-            ProgressionObjectType.PROGRESSIONPLANET => base.GetObjectCount(StellarObjectType.Planet),
-            ProgressionObjectType.PROGRESSIONSATELITE => base.GetObjectCount(StellarObjectType.Satelite),
-            ProgressionObjectType.PROGRESSIONASTEROID => base.GetObjectCount(StellarObjectType.Asteroid),
+            ProgressionObjectType.PROGRESSIONSTARSYSTEM => StarSystems is null ? 0 : StarSystems.Count,
+            ProgressionObjectType.PROGRESSIONSTAR => Stars is null ? 0 : Stars.Count,
+            ProgressionObjectType.PROGRESSIONPLANET => Planets is null ? 0 : Planets.Count,
+            ProgressionObjectType.PROGRESSIONSATELITE => Satelites is null ? 0 : Satelites.Count,
+            ProgressionObjectType.PROGRESSIONASTEROID => Asteroids is null ? 0 : Asteroids.Count,
+            ProgressionObjectType.COMET => Comets is null ? 0 : Comets.Count,
             ProgressionObjectType.HABITAT => Habitats is null ? 0 : Habitats.Count,
-            _ => base.GetObjectCount(type)
+            _ => -50001
         };
     }
     #endregion

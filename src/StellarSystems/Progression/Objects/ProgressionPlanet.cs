@@ -33,7 +33,8 @@ public class ProgressionPlanet : Planet
         return foundObjectType.Value.Name switch
         {
             ProgressionObjectType.HABITAT => Habitats!,
-            _ => base.GetIdentifiers<T>()
+            ProgressionObjectType.PROGRESSIONSATELITE => base.GetIdentifiers<Satelite>(),
+            _ => Result.Error($"{foundObjectType.Value.Name} is not part of the satellite {Name}")
         };
     }
     #endregion
@@ -51,7 +52,7 @@ public class ProgressionPlanet : Planet
         if (foundObjectType.Value.Name == ProgressionObjectType.HABITAT)
             Habitats ??= new();
         else
-            base.CreateIdentifiers<T>();
+            base.CreateIdentifiers<Satelite>();
     }
     #endregion
 

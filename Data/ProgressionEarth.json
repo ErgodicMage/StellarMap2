@@ -1,0 +1,85 @@
+{
+  "Name": "Earth",
+  "MetaData": {
+    "Map": "ProgressionMap",
+    "Version": "0.2",
+    "Author": "ErogicMage",
+    "Email": "ErgodicMage@gmail.com",
+    "License": "MIT License, 2027",
+    "Github": "https://github.com/ErgodicMage/StellarMap2",
+    "Date": "12/30/2026"
+  },
+  "StarSystems": null,
+  "Stars": null,
+  "Planets": {
+    "ProgressionPlanet-00001": {
+      "Name": "Earth",
+      "Identifier": {
+        "Id": "ProgressionPlanet-00001"
+      },
+      "ParentIdentifier": {
+        "Id": ""
+      },
+      "ObjectType": {
+        "Name": "ProgressionPlanet"
+      },
+      "Properties": {
+        "Description": "The 3nd planet in the Solar System",
+        "Designation": "SOL-03",
+        "Planet Type": "Rocky Planet"
+      },
+      "PhysicalProperties": {
+        "Position": "(0,0,0)",
+        "Mass": 5.97237E+24,
+        "Radius": 6371,
+        "Dimensions": "",
+        "Area": 510072000,
+        "Volume": 1083210000000,
+        "Flattening": 0.0033528,
+        "Density": 5.97237E+24,
+        "Gravity": 9.80665,
+        "EscapeVelocity": 11.186
+      },
+      "Satelites": {
+        "Moon": {
+          "Id": "ProgressionSatelite-00001"
+        }
+      },
+      "Habitats": null
+    }
+  },
+  "Satelites": {
+    "ProgressionSatelite-00001": {
+      "Name": "Moon",
+      "Identifier": {
+        "Id": "ProgressionSatelite-00001"
+      },
+      "ParentIdentifier": {
+        "Id": "ProgressionPlanet-00001"
+      },
+      "ObjectType": {
+        "Name": "ProgressionSatelite"
+      },
+      "Properties": {
+        "Description": "Earth\u0027s moon",
+        "AlternativeName": "Luna"
+      },
+      "PhysicalProperties": {
+        "Position": "(0,0,0)",
+        "Mass": 7.342E+22,
+        "Radius": 1738.1,
+        "Dimensions": "",
+        "Area": 37930000,
+        "Volume": 21958000000,
+        "Flattening": 0.0012,
+        "Density": 3.344,
+        "Gravity": 1.62,
+        "EscapeVelocity": 2.38
+      },
+      "Habitats": null
+    }
+  },
+  "Asteroids": null,
+  "Comets": null,
+  "Habitats": null
+}
