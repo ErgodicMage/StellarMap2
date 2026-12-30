@@ -47,32 +47,6 @@ public class PhysicalStellarMap : StellarMap, IPhysicalStellarMap
         MetaData.Add("Date", DateOnly.FromDateTime(DateTime.Now).ToString());
     }
 
-    public Result Add<T>(T t) where T : IStellarObject
-    {
-        var result = GuardClause.Null(t);
-        if (!result.Success) return result;
-        CreateDictionary<T>();
-        var dict = GetDictionary<T>();
-        if (!dict.Success) return dict;
-
-        if (dict.Value.ContainsKey(t.Identifier.Id))
-            return Result.Ok(); // if it already exists then don't add it
-        
-        dict.Value.Add(t.Identifier.Id, t);
-        return Result.Ok();
-    }
-
-    public Result<T> Get<T>(Identifier identifier) where T : IStellarObject
-    {
-        var result = GetDictionary<T>();
-        if (!result.Success) return Result<T>.Error($"Can not find {identifier} in {nameof(T)}s");
-
-        if (result.Value.TryGetValue(identifier.Id, out var value))
-            return value;
-
-        return Result.Error($"Can not find {identifier} in {nameof(T)}s");
-    }
-
     #region Dictionary
     protected override void CreateDictionary<T>()
     {

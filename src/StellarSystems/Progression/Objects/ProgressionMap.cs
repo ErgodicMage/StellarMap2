@@ -2,7 +2,7 @@
 
 namespace StellarMap.Progression;
 
-public class ProgressionMap : IProgressionMap
+public class ProgressionMap : StellarMap.Core.StellarMap, IProgressionMap
 {
     [JsonPropertyOrder(1)]
     public string Name { get; init; }
