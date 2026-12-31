@@ -54,35 +54,35 @@ public class ProgressionMap : StellarMap.Core.StellarMap, IProgressionMap
     }
 
     #region Get
-    public Result<ProgressionStarSystem> GetProgressionStarSystem(Identifier identifier)
-        => Get<StarSystem>(identifier).Convert<ProgressionStarSystem, StarSystem>();
+    public Result<ProgressionStarSystem> GetProgressionStarSystem(Identifier identifier) 
+        => Get<ProgressionStarSystem> (identifier);
 
     public Result<ProgressionStar> GetProgressionStar(Identifier identifier)
-        => Get<Star>(identifier).Convert<ProgressionStar, Star>();
+        => Get<ProgressionStar>(identifier);
 
     public Result<ProgressionPlanet> GetProgressionPlanet(Identifier identifier)
-        => Get<Planet>(identifier).Convert<ProgressionPlanet, Planet>();
+        => Get<ProgressionPlanet>(identifier);
 
     public Result<ProgressionSatelite> GetProgressionSatelite(Identifier identifier)
-        => Get<Satelite>(identifier).Convert<ProgressionSatelite, Satelite>();
+        => Get<ProgressionSatelite>(identifier);
 
     public Result<ProgressionAsteroid> GetProgressionAsteroid(Identifier identifier)
-        => Get<Asteroid>(identifier).Convert<ProgressionAsteroid, Asteroid>();
+        => Get<ProgressionAsteroid>(identifier);
 
     public Result<Habitat> GetHabitat(Identifier identifier)
         => Get<Habitat>(identifier);
     #endregion
 
     #region Add
-    public Result Add(ProgressionStarSystem starSystem) => Add<StarSystem>(starSystem);
+    public Result Add(ProgressionStarSystem starSystem) => Add<ProgressionStarSystem>(starSystem);
 
-    public Result Add(ProgressionStar star) => Add<Star>(star);
+    public Result Add(ProgressionStar star) => Add<ProgressionStar>(star);
 
-    public Result Add(ProgressionPlanet planet) => Add<Planet>(planet);
+    public Result Add(ProgressionPlanet planet) => Add<ProgressionPlanet>(planet);
 
-    public Result Add(ProgressionSatelite satelite) => Add<Satelite>(satelite);
+    public Result Add(ProgressionSatelite satelite) => Add<ProgressionSatelite>(satelite);
 
-    public Result Add(ProgressionAsteroid asteroid) => Add<Asteroid>(asteroid);
+    public Result Add(ProgressionAsteroid asteroid) => Add<ProgressionAsteroid>(asteroid);
     #endregion
 
     #region Dictionary

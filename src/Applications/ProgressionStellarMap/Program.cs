@@ -29,6 +29,18 @@ static void BuildEarthMap(string folder)
         return;
     }
 
+    Habitat moonBaseAlpha = HabitatBuilder.Create("Moon Base Alpha", ProgressionMapIdentifierGenerator.Instance, map)
+        .WithDescription("The first base on the moon")
+        .Build().Value;
+
+    var moon = map.GetProgressionSatelite(new StellarMap.Core.Identifier("ProgressionSatelite-00001"));
+    if (!moon.Success)
+    {
+        Console.WriteLine($"Could not find Moon {moon.ErrorMessage}");
+        return;
+    }
+    moon.Value.AddHabitat(moonBaseAlpha);
+
     SaveMap(folder, "ProgressionEarth.json", map);
 }
 

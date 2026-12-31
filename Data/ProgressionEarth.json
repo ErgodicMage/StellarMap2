@@ -7,7 +7,7 @@
     "Email": "ErgodicMage@gmail.com",
     "License": "MIT License, 2027",
     "Github": "https://github.com/ErgodicMage/StellarMap2",
-    "Date": "12/30/2026"
+    "Date": "12/31/2026"
   },
   "StarSystems": null,
   "Stars": null,
@@ -76,10 +76,31 @@
         "Gravity": 1.62,
         "EscapeVelocity": 2.38
       },
-      "Habitats": null
+      "Habitats": {
+        "Moon Base Alpha": {
+          "Id": "Habitat-00001"
+        }
+      }
     }
   },
   "Asteroids": null,
   "Comets": null,
-  "Habitats": null
+  "Habitats": {
+    "Habitat-00001": {
+      "Name": "Moon Base Alpha",
+      "Identifier": {
+        "Id": "Habitat-00001"
+      },
+      "ParentIdentifier": {
+        "Id": "ProgressionSatelite-00001"
+      },
+      "ObjectType": {
+        "Name": "Habitat"
+      },
+      "Properties": {
+        "Description": "The first base on the moon"
+      },
+      "PhysicalProperties": null
+    }
+  }
 }
